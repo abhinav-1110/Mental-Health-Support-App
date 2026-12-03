@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Mood Tracker"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="How are you feeling today?"
+            android:textSize="18sp"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvSelectedMood"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Choose your mood"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <RadioGroup
+            android:id="@+id/moodRadioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/moodHappy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😄 Happy" />
+
+            <RadioButton
+                android:id="@+id/moodGood"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😊 Good" />
+
+            <RadioButton
+                android:id="@+id/moodNeutral"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😐 Neutral" />
+
+            <RadioButton
+                android:id="@+id/moodSad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😔 Sad" />
+
+            <RadioButton
+                android:id="@+id/moodAnxious"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😰 Anxious" />
+
+            <RadioButton
+                android:id="@+id/moodAngry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="😡 Angry" />
+
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Add a note about your day"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/etMoodNote"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="12dp"
+            android:gravity="top"
+            android:hint="Write about what's on your mind..."
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:background="@drawable/rounded_edittext" />
+
+        <Button
+            android:id="@+id/btnSaveMood"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Save Mood" />
+
+    </LinearLayout>
+
+</ScrollView>

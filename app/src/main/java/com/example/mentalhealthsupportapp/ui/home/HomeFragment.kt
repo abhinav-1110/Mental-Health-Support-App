@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import androidx.fragment.app.Fragment
 import com.example.mentalhealthsupportapp.R
 
@@ -13,12 +14,31 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-
+    ): View {
         return inflater.inflate(
             R.layout.fragment_home,
             container,
             false
         )
+    }
+
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?
+    ) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val btnTrackMood = view.findViewById<Button>(R.id.btnTrackMood)
+        val btnJournal = view.findViewById<Button>(R.id.btnJournal)
+
+        btnTrackMood.setOnClickListener {
+            (activity as? com.example.mentalhealthsupportapp.MainActivity)
+                ?.navigateTo(R.id.nav_mood)
+        }
+
+        btnJournal.setOnClickListener {
+            (activity as? com.example.mentalhealthsupportapp.MainActivity)
+                ?.navigateTo(R.id.nav_journal)
+        }
     }
 }
