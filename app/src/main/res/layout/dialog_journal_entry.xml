@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@color/background">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="New Journal Entry"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        android:layout_marginBottom="20dp" />
+
+    <EditText
+        android:id="@+id/etJournalTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Give your entry a title"
+        android:inputType="textCapSentences"
+        android:padding="12dp"
+        android:background="@drawable/rounded_edittext" />
+
+    <EditText
+        android:id="@+id/etJournalContent"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_marginTop="16dp"
+        android:hint="Write your thoughts here..."
+        android:gravity="top"
+        android:inputType="textMultiLine|textCapSentences"
+        android:padding="12dp"
+        android:background="@drawable/rounded_edittext" />
+
+    <Button
+        android:id="@+id/btnSaveJournal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Save Entry" />
+
+</LinearLayout>

@@ -9,8 +9,11 @@ import android.widget.EditText
 import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.fragment.app.Fragment
 import com.example.mentalhealthsupportapp.R
+import com.example.mentalhealthsupportapp.ui.home.mood.MoodHistoryAdapter
 
 class MoodFragment : Fragment() {
 
@@ -40,6 +43,13 @@ class MoodFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         moodRepository = MoodRepository(requireContext())
+        val rvMoodHistory = view.findViewById<RecyclerView>(R.id.rvMoodHistory)
+
+        rvMoodHistory.layoutManager = LinearLayoutManager(requireContext())
+
+        rvMoodHistory.adapter = MoodHistoryAdapter(
+            moodRepository.getMoodHistory()
+        )
 
         moodRadioGroup = view.findViewById(R.id.moodRadioGroup)
         tvSelectedMood = view.findViewById(R.id.tvSelectedMood)
@@ -79,6 +89,9 @@ class MoodFragment : Fragment() {
             val moodNote = etMoodNote.text.toString().trim()
 
             moodRepository.saveMood(selectedMood, moodNote)
+            rvMoodHistory.adapter = MoodHistoryAdapter(
+                moodRepository.getMoodHistory()
+            )
 
             Toast.makeText(
                 requireContext(),
