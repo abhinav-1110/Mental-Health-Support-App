@@ -30,6 +30,7 @@ class HomeFragment : Fragment() {
 
         val btnTrackMood = view.findViewById<Button>(R.id.btnTrackMood)
         val btnJournal = view.findViewById<Button>(R.id.btnJournal)
+        val btnBreathe = view.findViewById<Button>(R.id.btnBreathe)
 
         btnTrackMood.setOnClickListener {
             (activity as? com.example.mentalhealthsupportapp.MainActivity)
@@ -39,6 +40,10 @@ class HomeFragment : Fragment() {
         btnJournal.setOnClickListener {
             (activity as? com.example.mentalhealthsupportapp.MainActivity)
                 ?.navigateTo(R.id.nav_journal)
+        }
+        btnBreathe.setOnClickListener {
+            (activity as? com.example.mentalhealthsupportapp.MainActivity)
+                ?.openBreathingExercise()
         }
     }
 }

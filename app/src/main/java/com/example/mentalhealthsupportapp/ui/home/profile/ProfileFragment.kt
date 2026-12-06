@@ -107,6 +107,51 @@ class ProfileFragment : Fragment() {
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
+
         }
+
+        val btnSettings = view.findViewById<Button>(
+            R.id.btn_settings
+        )
+
+        btnSettings.setOnClickListener {
+            val settingsOptions = arrayOf(
+                "About App",
+                "Privacy Information"
+            )
+
+            AlertDialog.Builder(requireContext())
+                .setTitle("Settings")
+                .setItems(settingsOptions) { _, position ->
+                    when (position) {
+                        0 -> {
+                            AlertDialog.Builder(requireContext())
+                                .setTitle("About App")
+                                .setMessage(
+                                    "This is a personal wellness app " +
+                                            "designed to help you track your mood " +
+                                            "and maintain a daily journal."
+                                )
+                                .setPositiveButton("OK", null)
+                                .show()
+                        }
+
+                        1 -> {
+                            AlertDialog.Builder(requireContext())
+                                .setTitle("Privacy Information")
+                                .setMessage(
+                                    "Your mood history, journal entries, " +
+                                            "and profile details are currently " +
+                                            "stored locally on your device."
+                                )
+                                .setPositiveButton("OK", null)
+                                .show()
+                        }
+                    }
+                }
+                .setNegativeButton("Close", null)
+                .show()
+        }
+
     }
 }

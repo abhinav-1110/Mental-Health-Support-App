@@ -72,5 +72,15 @@ class MoodRepository(context: Context) {
 
         return entries
     }
+    fun getMoodDate(dateString: String): Date? {
+        return try {
+            SimpleDateFormat(
+                "dd MMM yyyy, hh:mm a",
+                Locale.getDefault()
+            ).parse(dateString)
+        } catch (e: Exception) {
+            null
+        }
+    }
 }
 

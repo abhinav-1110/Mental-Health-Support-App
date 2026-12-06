@@ -6,6 +6,7 @@ import com.example.mentalhealthsupportapp.ui.home.HomeFragment
 import com.example.mentalhealthsupportapp.ui.mood.MoodFragment
 import com.example.mentalhealthsupportapp.ui.journal.JournalFragment
 import com.example.mentalhealthsupportapp.ui.profile.ProfileFragment
+import com.example.mentalhealthsupportapp.ui.home.BreathingFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
@@ -55,6 +56,9 @@ class MainActivity : AppCompatActivity() {
 
     fun navigateTo(destinationId: Int) {
         bottomNavigation.selectedItemId = destinationId
+    }
+    fun openBreathingExercise() {
+        loadFragment(BreathingFragment())
     }
 
 

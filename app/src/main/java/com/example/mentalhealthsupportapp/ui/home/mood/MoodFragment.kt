@@ -103,5 +103,17 @@ class MoodFragment : Fragment() {
             moodRadioGroup.clearCheck()
             tvSelectedMood.text = "Choose your mood"
         }
+        val btnMoodAnalytics =
+            view.findViewById<Button>(R.id.btnMoodAnalytics)
+
+        btnMoodAnalytics.setOnClickListener {
+            parentFragmentManager.beginTransaction()
+                .replace(
+                    R.id.fragment_container,
+                    MoodAnalyticsFragment()
+                )
+                .addToBackStack(null)
+                .commit()
+        }
     }
 }
